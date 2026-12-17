@@ -1,10 +1,18 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-#include "../include/utils.h"
-#include "../include/particles.h"
+//-------------------------------------
+//
+//main script for the physics engine
+//
+//-------------------------------------
 
-#define PARTICLE_NUM 1
+#include <stdio.h>      //Standard input output
+#include <stdlib.h>     //Standard library
+#include <time.h>       //For time
+
+
+#include "../include/utils.h"           //Utility script
+#include "../include/particles.h"       //Particle handler
+
+#define PARTICLE_NUM 5
 
 int main(){
     
