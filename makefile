@@ -1,6 +1,6 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Iinclude
-SRC = src/main.c src/utils.c src/particles.c
+CFLAGS = -Iinclude -lwayland-client
+SRC = src/main.c src/utils.c src/particles.c src/w.c src/xdg-shell-protocol.c
 TARGET = executable
 
 all: $(TARGET)

@@ -1,6 +1,6 @@
 //-------------------------------------
 //
-//main script for the physics engine
+//  main script for the physics engine
 //
 //-------------------------------------
 
@@ -11,11 +11,14 @@
 
 #include "../include/utils.h"           //Utility script
 #include "../include/particles.h"       //Particle handler
+#include "../include/w.h"               //Wayland client
 
-#define PARTICLE_NUM 5
+#define PARTICLE_NUM 1
 
 int main(){
-    
+
+    window();
+
     particle particles[PARTICLE_NUM];
     
     const int totalSimulationTime = 10; //Simulation runs for 10 seconds
