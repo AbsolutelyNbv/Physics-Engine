@@ -11,7 +11,6 @@
 
 #include "../include/utils.h"           //Utility script
 #include "../include/particles.h"       //Particle handler
-#include "../include/w.h"               //Wayland client
 
 #define PARTICLE_NUM 1
 
