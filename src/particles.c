@@ -18,7 +18,7 @@
 void printParticles(particle* particles,int particleNumber){
     for(int i = 0; i < particleNumber; i++){
         particle *particle = &particles[i];
-        printf("particle[%d]: x: %.2f y: %.2f\n", i, particle -> position.x, particle -> position.y); //prints particle [i]
+        printf("%.2f,%.2f\n", particle -> position.x, particle -> position.y);
     }
 }
 

@@ -1,15 +1,16 @@
 CC = gcc
-CFLAGS = -Iinclude -lwayland-client
+CFLAGS = -Wall -Wextra -Iinclude
+
 SRC = src/main.c src/utils.c src/particles.c
-TARGET = executable
 
-all: $(TARGET)
+all:
+	$(CC) $(CFLAGS) $(SRC) -o physics_engine
 
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+run: all
+	./physics_engine
 
-run: $(TARGET)
-	./$(TARGET)
+visualize: all
+	./physics_engine | python visualizer.py
 
 clean:
-	rm -f $(TARGET)
+	rm -f physics_engine
