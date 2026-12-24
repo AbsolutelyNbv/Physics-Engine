@@ -9,8 +9,8 @@ all:
 run: all
 	./physics_engine
 
-visualize: all
-	./physics_engine | python visualizer.py
+visu: all
+	./physics_engine | python visualizer.py 
 
 clean:
 	rm -f physics_engine

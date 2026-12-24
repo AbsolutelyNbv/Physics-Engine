@@ -24,6 +24,7 @@ float dt = 1;
 uint64_t currentTime = 0;
 
 int main(){
+    
 
     particle particles[PARTICLE_NUM];
     initializeParticles(particles, PARTICLE_NUM);
