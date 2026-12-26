@@ -31,9 +31,7 @@ while running:
             break
         
         coordinates = line.strip().split(',')
-        ballNumber = coordinates[0]
-
-        coordinates[1], coordinates[2] = float(coordinates[0]) + (screen.get_width()) / 2, (screen.get_height()) / 2  - float(coordinates[1])
+        coordinates[0], coordinates[1] = float(coordinates[0]) + (screen.get_width()) / 2, (screen.get_height()) / 2  - float(coordinates[1])
 
         pygame.draw.circle(screen, (255,0,0), coordinates, 20, 0)
 
