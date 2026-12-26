@@ -15,17 +15,15 @@
 
 //-------------------------------------
 
-#define TOTAL_SIMULATION_TIME 10
+#define TOTAL_SIMULATION_TIME 2
 #define PARTICLE_NUM 1
 
 //-------------------------------------
 
-float dt = 1;
+float dt = 0.2;
 uint64_t currentTime = 0;
 
 int main(){
-    
-
     particle particles[PARTICLE_NUM];
     initializeParticles(particles, PARTICLE_NUM);
     

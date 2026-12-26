@@ -5,8 +5,10 @@ import pygame
 selector = selectors.DefaultSelector()
 selector.register(sys.stdin, selectors.EVENT_READ)
 
-bgColor = (0,0,0)
-screen = pygame.display.set_mode((300,300))
+bgColor = (100,170,255)
+screen = pygame.display.set_mode((1080,1080))
+clock = pygame.time.Clock()
+
 pygame.display.set_caption("Physics engine")
 screen.fill(bgColor)
 pygame.display.flip()
@@ -24,15 +26,18 @@ while running:
 
     for key,mask in events:
         line = sys.stdin.readline()
-        print(line)
 
-    """
+        if line == "":
+            break
+        
+        coordinates = line.strip().split(',')
+        ballNumber = coordinates[0]
 
-    for line in sys.stdin:
-        x,y = map(float, line.strip().split(","))
+        coordinates[1], coordinates[2] = float(coordinates[0]) + (screen.get_width()) / 2, (screen.get_height()) / 2  - float(coordinates[1])
 
-        print(f"X: {x}, Y:{y}")
+        pygame.draw.circle(screen, (255,0,0), coordinates, 20, 0)
 
-        pygame.draw.circle(screen, (255,0,0), [x,y], 5,0)
+
         pygame.display.flip()
-    """
+        screen.fill(bgColor)
+    clock.tick(60)
