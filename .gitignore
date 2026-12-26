@@ -1,0 +1,12 @@
+physics_engine
+*.o
+*.out
+
+__pycache__/
+*.pyc
+
+.vscode/
+.idea/
+
+*.tmp
+*.log
