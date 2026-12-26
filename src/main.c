@@ -7,7 +7,7 @@
 #include <stdio.h>      //Standard input output
 #include <stdlib.h>     //Standard library
 #include <time.h>       //For time
-#include <stdint.h>
+#include <stdint.h>     //For ints
 
 #include "../include/utils.h"           //Utility script
 #include "../include/particles.h"       //Particle handler
