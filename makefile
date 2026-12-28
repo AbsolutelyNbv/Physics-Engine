@@ -1,16 +1,13 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Iinclude
+CFLAGS = -Iinclude -lm -lSDL3
 
-SRC = src/main.c src/utils.c src/particles.c
+SRC = Engine/Physics/main.c Engine/Physics/particles.c Engine/Renderer/window.c Engine/utils.c
 
 all:
 	$(CC) $(CFLAGS) $(SRC) -o physics_engine
 
 run: all
 	./physics_engine
-
-visu: all
-	./physics_engine | python visualizer.py 
 
 clean:
 	rm -f physics_engine

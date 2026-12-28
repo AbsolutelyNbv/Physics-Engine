@@ -10,6 +10,8 @@ typedef struct{
     vector2 position;
     vector2 velocity;
     float mass;
+    double width;
+    
 }particle; //Creates a struct named particle, containing a position a velocity and a mass
 
 #endif
