@@ -14,6 +14,7 @@
 #include "Physics/collisionTest.h"   //Collisions handler
 #include "Renderer/window.h"         //Window handler
 
+
 //-------------------------------------
 
 #define TOTAL_SIMULATION_TIME 2
@@ -21,13 +22,20 @@
 
 //-------------------------------------
 
+
 float dt = 0.2;
 float currentTime = 0;
 
 int main(){
+
+    struct engine engine = {0};
     particle particles[PARTICLE_NUM];
+
     initializeParticles(particles, PARTICLE_NUM);
-    window();
+   
+    if(window(&engine) != 0){
+        return 1;
+    }
     
     while(currentTime < TOTAL_SIMULATION_TIME){
 
@@ -35,6 +43,9 @@ int main(){
 
        // simulateCollisions(particles, PARTICLE_NUM);
 
+        if(windowLoop(&engine) != 0){
+            break;
+        }
         currentTime += dt;
     }
 

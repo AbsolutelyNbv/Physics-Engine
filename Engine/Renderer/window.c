@@ -21,13 +21,8 @@
 #define SDL_FLAGS SDL_INIT_VIDEO
 
 #define WINDOW_TITLE "Engine"
-#define WINDOW_WIDTH 800
-#define WINDOW_HEIGHT 600
-
-struct engine {
-    SDL_Window* window;
-    SDL_Renderer* rendered;
-};
+#define WINDOW_WIDTH 1000
+#define WINDOW_HEIGHT 700
 
 //-------------------------------------
 
@@ -44,10 +39,24 @@ bool sdlInit(struct engine* engine){
         return false;
     }
 
+    engine ->renderer = SDL_CreateRenderer(engine->window,NULL);
+
+    if(!engine->renderer){
+        fprintf(stderr, "Error creating Renderer: %s\n", SDL_GetError());
+        return false;
+    }
+
+
+
     return true;
 }
 
 void windowKill(struct engine* engine){
+    if(engine->renderer){
+        SDL_DestroyRenderer(engine->renderer);
+        engine-> renderer = NULL;
+    }
+
     if(engine->window){
         SDL_DestroyWindow(engine->window);
         engine->window = NULL;
@@ -56,21 +65,36 @@ void windowKill(struct engine* engine){
     SDL_Quit();
 }
 
-uint8_t window(){
+void window_event(struct engine* engine){
+    while (SDL_PollEvent(&engine ->event)){
+        switch(engine->event.type) {
+            case SDL_EVENT_QUIT:
+                return 1;
+                break;
+            default:
+                break;
+        }
+    }
+}
+
+uint8_t windowLoop(struct engine* engine){
+    window_event(engine);
+
+    SDL_RenderClear(engine->renderer);
+    SDL_RenderPresent(engine->renderer);
+    SDL_Delay(16);
+}
+
+uint8_t window(struct engine* engine){
     puts("This is called");
     bool exitStatus = EXIT_FAILURE;
 
-    struct engine engine = {0};
-
-    if(sdlInit(&engine)){
+    if(sdlInit(engine)){
         exitStatus = EXIT_SUCCESS;
     }
 
-    printf("Video driver: %s\n", SDL_GetCurrentVideoDriver());
-
-    SDL_Delay(5000);
-
-    windowKill(&engine);
+    printf("%d",exitStatus);
+    windowKill(engine);
 
     return exitStatus;
 }
