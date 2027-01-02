@@ -1,13 +1,15 @@
-CC = gcc
-CFLAGS = -Iinclude -lm -lSDL3
+CXX = g++
+CXXFLAGS = -Iinclude
 
-SRC = Engine/Physics/main.c Engine/Physics/particles.c Engine/Renderer/window.c Engine/utils.c
+SRC = src/main.cpp src/particles.cpp
 
 all:
-	$(CC) $(CFLAGS) $(SRC) -o physics_engine
+	$(CXX) $(CXXFLAGS) $(SRC) -o physics_engine
 
 run: all
 	./physics_engine
 
 clean:
 	rm -f physics_engine
+
+.PHONY: all run clean
